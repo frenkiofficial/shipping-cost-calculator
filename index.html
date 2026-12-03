@@ -1,0 +1,128 @@
+<!-- Built by @frenkiofficial — https://github.com/frenkiofficial -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shipping Cost Calculator — Instant rates for small online shops</title>
+  <meta name="description" content="Work out the real cost of sending a parcel: pick origin and destination, enter weight and box size, compare Standard, Express, and Overnight rates, and see the full breakdown live.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <div>
+        <h1>Shipping Cost Calculator</h1>
+        <p class="tagline">Real rates for real parcels — pick a route, enter the box, and compare couriers side by side. No sign-up, no surprises at checkout.</p>
+      </div>
+      <span class="badge">100% client-side · No sign-up · No data leaves your browser</span>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <section class="card" aria-label="Shipment details">
+      <h2>1 · Route</h2>
+      <div class="field-row">
+        <label class="field">
+          <span class="field-label">Ship from (origin)</span>
+          <select id="scOrigin"></select>
+        </label>
+        <label class="field">
+          <span class="field-label">Ship to (destination zone)</span>
+          <select id="scZone"></select>
+        </label>
+      </div>
+      <p class="note" id="scOriginNote"></p>
+
+      <h2>2 · Package</h2>
+      <div class="field-row">
+        <label class="field">
+          <span class="field-label">Actual weight (kg)</span>
+          <input type="number" id="scWeight" min="0.1" max="30" step="0.1" value="1.2">
+        </label>
+      </div>
+      <p class="hint">0.1–30 kg. Couriers charge by whichever is heavier: actual weight or volumetric weight.</p>
+      <div class="field-row">
+        <label class="field">
+          <span class="field-label">Length (cm)</span>
+          <input type="number" id="scLength" min="0" step="1" value="20" placeholder="e.g. 20">
+        </label>
+        <label class="field">
+          <span class="field-label">Width (cm)</span>
+          <input type="number" id="scWidth" min="0" step="1" value="15" placeholder="e.g. 15">
+        </label>
+        <label class="field">
+          <span class="field-label">Height (cm)</span>
+          <input type="number" id="scHeight" min="0" step="1" value="10" placeholder="e.g. 10">
+        </label>
+      </div>
+      <p class="note" id="scWeightNote"></p>
+
+      <h2>3 · Courier</h2>
+      <div id="scCouriers" class="couriers"></div>
+
+      <h2>4 · Extras</h2>
+      <div class="field-row">
+        <label class="field check-field">
+          <input type="checkbox" id="scInsurance">
+          <span>Add insurance (2% of declared value)</span>
+        </label>
+        <label class="field">
+          <span class="field-label">Declared value (USD)</span>
+          <input type="number" id="scDeclaredValue" min="0" step="1" value="45" disabled>
+        </label>
+      </div>
+      <div class="field-row promo-row">
+        <label class="field">
+          <span class="field-label">Promo code</span>
+          <input type="text" id="scPromo" placeholder="e.g. FREESHIP10" autocomplete="off">
+        </label>
+        <button id="scApplyPromo" class="btn secondary" type="button">Apply</button>
+      </div>
+      <p class="promo-msg" id="scPromoMsg"></p>
+
+      <div class="btn-row">
+        <span class="samples-label">Try a sample:</span>
+        <span id="scSampleButtons">
+          <button class="btn secondary small" type="button" data-sc-sample="jakarta-parcel">Small parcel to Jakarta</button>
+          <button class="btn secondary small" type="button" data-sc-sample="singapore-box">Heavy box to Singapore</button>
+          <button class="btn secondary small" type="button" data-sc-sample="sydney-gift">Fragile gift to Sydney</button>
+        </span>
+      </div>
+    </section>
+
+    <section class="card quote-card" aria-label="Your shipping quote">
+      <h2>Your shipping quote</h2>
+      <p class="summary" id="scSummary"></p>
+      <table class="breakdown">
+        <thead>
+          <tr><th>Charge</th><th class="num"></th><th class="num">Amount</th></tr>
+        </thead>
+        <tbody id="scBreakdown"></tbody>
+      </table>
+      <div class="total-row">
+        <span>Total shipping</span>
+        <strong id="scTotal">$0.00</strong>
+      </div>
+      <p class="total-note" id="scTotalNote"></p>
+
+      <h3>Compare all couriers</h3>
+      <p class="hint">Click a row to switch to that courier.</p>
+      <table class="compare">
+        <thead>
+          <tr><th>Courier</th><th class="num">Base</th><th class="num">Weight</th><th class="num">Fuel</th><th class="num">Total</th></tr>
+        </thead>
+        <tbody id="scCompare"></tbody>
+      </table>
+      <p class="fineprint">Chargeable weight = the heavier of actual weight and volumetric weight (L × W × H ÷ 5000). Weight charge = per-kg rate × chargeable weight × zone multiplier × origin factor. Fuel surcharge applies to base fee + weight charge. Insurance is 2% of the declared value. Promo codes take a percentage off the subtotal. Rates are sample rates for quoting — confirm the final price with your courier before you ship.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built by <a href="https://github.com/frenkiofficial">@frenkiofficial</a></p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
